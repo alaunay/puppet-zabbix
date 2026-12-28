@@ -2575,7 +2575,7 @@ The following parameters are available in the `zabbix::php` class:
 Data type: `Optional[String]`
 
 If set, version of PHP to install on systems where default one is not supported by Zabbix (EL8, and EL9 with Zabbix 8.0 or newer).
-On EL9 it defaults to 8.2 for Zabbix 8.0 or newer.
+On EL8 and EL9 it defaults to 8.2 for Zabbix 8.0 or newer.
 
 Default value: `undef`
 
@@ -2583,7 +2583,7 @@ Default value: `undef`
 
 Data type: `String[1]`
 
-The Zabbix version, used to pick the default PHP version on EL9.
+The Zabbix version, used to pick the default PHP version on EL8 and EL9.
 
 Default value: `$zabbix::params::zabbix_version`
 
@@ -5273,6 +5273,7 @@ The following parameters are available in the `zabbix::web` class:
 * [`database_type`](#-zabbix--web--database_type)
 * [`manage_repo`](#-zabbix--web--manage_repo)
 * [`zabbix_version`](#-zabbix--web--zabbix_version)
+* [`manage_php`](#-zabbix--web--manage_php)
 * [`zabbix_timezone`](#-zabbix--web--zabbix_timezone)
 * [`zabbix_template_dir`](#-zabbix--web--zabbix_template_dir)
 * [`zabbix_package_state`](#-zabbix--web--zabbix_package_state)
@@ -5358,6 +5359,15 @@ Data type: `Any`
 This is the zabbix version.
 
 Default value: `$zabbix::params::zabbix_version`
+
+##### <a name="-zabbix--web--manage_php"></a>`manage_php`
+
+Data type: `Optional[String]`
+
+If set, version of PHP to install on systems where default one is not supported by Zabbix (EL8, and EL9 with Zabbix 8.0 or newer).
+On EL8 and EL9 it defaults to 8.2 for Zabbix 8.0 or newer.
+
+Default value: `undef`
 
 ##### <a name="-zabbix--web--zabbix_timezone"></a>`zabbix_timezone`
 

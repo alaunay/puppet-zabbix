@@ -35,7 +35,7 @@ describe 'zabbix::php' do
           { zabbix_version: '8.0' }
         end
 
-        if facts[:os]['family'] == 'RedHat' && facts[:os]['release']['major'] == '9'
+        if el
           it { is_expected.to contain_package('php').with_ensure('8.2').with_provider('dnfmodule') }
         else
           it { is_expected.not_to contain_package('php') }

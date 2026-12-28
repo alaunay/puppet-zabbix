@@ -319,6 +319,40 @@ describe 'zabbix::web' do
           end
         end
       end
+
+      el = facts[:os]['family'] == 'RedHat' && %w[8 9].include?(facts[:os]['release']['major'])
+
+      describe 'with zabbix_version 7.0' do
+        let :params do
+          super().merge(zabbix_version: '7.0')
+        end
+
+        it { is_expected.not_to contain_package('php') }
+      end
+
+      describe 'with zabbix_version 8.0' do
+        let :params do
+          super().merge(zabbix_version: '8.0')
+        end
+
+        if el
+          it { is_expected.to contain_package('php').with_ensure('8.2').with_provider('dnfmodule').that_comes_before('Package[zabbix-web]') }
+        else
+          it { is_expected.not_to contain_package('php') }
+        end
+      end
+
+      describe 'with manage_php' do
+        let :params do
+          super().merge(manage_php: '8.3')
+        end
+
+        if el
+          it { is_expected.to contain_package('php').with_ensure('8.3').with_provider('dnfmodule') }
+        else
+          it { is_expected.not_to contain_package('php') }
+        end
+      end
     end
   end
 end
