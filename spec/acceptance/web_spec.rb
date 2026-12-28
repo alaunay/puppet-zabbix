@@ -25,7 +25,11 @@ shared_examples 'a frontend with a supported PHP version' do
 end
 
 # zabbix::web is unsupported on Arch
-describe 'zabbix::web class', unless: default[:platform] =~ %r{archlinux} do
+describe 'zabbix::web class' do
+  before(:all) do
+    skip 'zabbix::web is unsupported on Archlinux' if fact('os.family') == 'Archlinux'
+  end
+
   context 'without zabbix::server' do
     before(:all) do
       instance_exec(&reset_host)
