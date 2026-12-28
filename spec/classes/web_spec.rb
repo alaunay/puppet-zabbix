@@ -321,13 +321,18 @@ describe 'zabbix::web' do
       end
 
       el = facts[:os]['family'] == 'RedHat' && %w[8 9].include?(facts[:os]['release']['major'])
+      el8 = facts[:os]['family'] == 'RedHat' && facts[:os]['release']['major'] == '8'
 
       describe 'with zabbix_version 7.0' do
         let :params do
           super().merge(zabbix_version: '7.0')
         end
 
-        it { is_expected.not_to contain_package('php') }
+        if el8
+          it { is_expected.to contain_package('php').with_ensure('8.2').with_provider('dnfmodule').that_comes_before('Package[zabbix-web]') }
+        else
+          it { is_expected.not_to contain_package('php') }
+        end
       end
 
       describe 'with zabbix_version 8.0' do
@@ -337,6 +342,20 @@ describe 'zabbix::web' do
 
         if el
           it { is_expected.to contain_package('php').with_ensure('8.2').with_provider('dnfmodule').that_comes_before('Package[zabbix-web]') }
+        else
+          it { is_expected.not_to contain_package('php') }
+        end
+      end
+
+      describe 'when zabbix::server is declared first' do
+        let :pre_condition do
+          "#{super()}\nclass { 'zabbix::server': zabbix_version => '7.0' }"
+        end
+
+        it { is_expected.to compile.with_all_deps }
+
+        if el8
+          it { is_expected.to contain_package('php').with_ensure('8.2').that_comes_before('Package[zabbix-web]') }
         else
           it { is_expected.not_to contain_package('php') }
         end

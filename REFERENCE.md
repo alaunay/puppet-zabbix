@@ -2575,7 +2575,7 @@ The following parameters are available in the `zabbix::php` class:
 Data type: `Optional[String]`
 
 If set, version of PHP to install on systems where default one is not supported by Zabbix (EL8, and EL9 with Zabbix 8.0 or newer).
-On EL8 and EL9 it defaults to 8.2 for Zabbix 8.0 or newer.
+On EL9 it defaults to 8.2 for Zabbix 8.0 or newer.
 
 Default value: `undef`
 
@@ -2583,7 +2583,7 @@ Default value: `undef`
 
 Data type: `String[1]`
 
-The Zabbix version, used to pick the default PHP version on EL8 and EL9.
+The Zabbix version, used to pick the default PHP version on EL9.
 
 Default value: `$zabbix::params::zabbix_version`
 
@@ -5365,7 +5365,7 @@ Default value: `$zabbix::params::zabbix_version`
 Data type: `Optional[String]`
 
 If set, version of PHP to install on systems where default one is not supported by Zabbix (EL8, and EL9 with Zabbix 8.0 or newer).
-On EL8 and EL9 it defaults to 8.2 for Zabbix 8.0 or newer.
+Defaults to 8.2 on EL8, and on EL9 for Zabbix 8.0 or newer.
 
 Default value: `undef`
 

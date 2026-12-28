@@ -12,7 +12,7 @@
 # @param zabbix_version This is the zabbix version.
 # @param manage_php
 #   If set, version of PHP to install on systems where default one is not supported by Zabbix (EL8, and EL9 with Zabbix 8.0 or newer).
-#   On EL8 and EL9 it defaults to 8.2 for Zabbix 8.0 or newer.
+#   Defaults to 8.2 on EL8, and on EL9 for Zabbix 8.0 or newer.
 # @param zabbix_timezone The current timezone for vhost configuration needed for the php timezone. Example: Europe/Amsterdam
 # @param zabbix_template_dir The directory where all templates are stored before uploading via API
 # @param zabbix_package_state The state of the package that needs to be installed: present or latest.
